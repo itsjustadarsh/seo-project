@@ -1,0 +1,56 @@
+# ==============================================
+# Only the frontend (theme/) + README are pushed
+# ==============================================
+
+# ---------- AI / assistant files ----------
+.claude/
+.claude*
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.cursorrules
+.cursorignore
+.cursor/
+.aider*
+.copilot/
+.github/copilot*
+.codeium/
+.windsurf*
+.continue/
+.gemini/
+.codex/
+.sourcegraph/
+*.prompt.md
+
+# ---------- Docs, reports & planning ----------
+docs/
+forms/
+FINAL-STEPS.md
+assets/site-hierarchy.svg
+*.docx
+*.pdf
+
+# ---------- Backend / infra / deployment ----------
+scripts/
+database/
+uploads/
+*.sql
+
+# ---------- Build artifacts ----------
+*.zip
+node_modules/
+
+# ---------- Secrets (NEVER commit) ----------
+*.pem
+*.key
+.env
+.env.*
+
+# ---------- OS / editor ----------
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

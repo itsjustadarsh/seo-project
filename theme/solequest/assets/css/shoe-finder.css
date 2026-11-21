@@ -1,0 +1,62 @@
+/**
+ * SoleQuest — Smart Shoe Finder (v2)
+ */
+.finder { position: relative; padding: clamp(24px, 4vw, 44px); border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--line); margin-bottom: 80px; overflow: hidden; isolation: isolate; }
+.finder::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(500px 260px at 100% 0%, rgba(200,255,0,.10), transparent 70%); }
+
+.finder__progress { height: 6px; border-radius: 6px; background: var(--surface-3); overflow: hidden; }
+.finder__progress-bar { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent-2), var(--accent)); box-shadow: 0 0 16px var(--accent-glow); transition: width .6s var(--ease-out); }
+.finder__step-count { margin: 14px 0 28px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+.finder__step { animation: finder-in .5s var(--ease-out); }
+@keyframes finder-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.finder__question { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 8px; }
+.finder__hint { color: var(--muted); margin-bottom: 20px; }
+
+.finder__options { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 24px; }
+.finder__option { position: relative; cursor: pointer; }
+.finder__option input { position: absolute; opacity: 0; pointer-events: none; }
+.finder__option-card {
+    display: flex; flex-direction: column; gap: 4px; height: 100%;
+    padding: 18px 20px 18px 52px; border-radius: var(--r-md);
+    background: var(--surface-2); border: 1px solid var(--line-2);
+    transition: transform .25s var(--ease), border-color .2s, background .2s;
+    position: relative;
+}
+.finder__option-card::before {
+    content: ""; position: absolute; left: 18px; top: 20px; width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid var(--line-2); transition: all .2s var(--ease);
+}
+.finder__options--checkbox .finder__option-card::before { border-radius: 6px; }
+.finder__option:hover .finder__option-card { border-color: rgba(255,255,255,.3); transform: translateY(-2px); }
+.finder__option input:checked + .finder__option-card { border-color: var(--accent); background: var(--accent-soft); }
+.finder__option input:checked + .finder__option-card::before { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 4px var(--surface-2); }
+.finder__options--checkbox .finder__option input:checked + .finder__option-card::before { box-shadow: none; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' fill='none' stroke='%230a0a0c' stroke-width='2.4'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5'/%3E%3C/svg%3E") center/11px no-repeat; }
+.finder__option input:focus-visible + .finder__option-card { outline: 2px solid var(--accent); outline-offset: 2px; }
+.finder__option-label { font-weight: 600; font-size: 16px; }
+.finder__option-desc { font-size: 13px; color: var(--muted); }
+
+.finder__nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.finder__nav [hidden] { display: none; }
+
+.finder__loading { text-align: center; padding: 64px 0; color: var(--text-2); }
+.finder__results-title { font-size: clamp(2.4rem, 5vw, 3.8rem); margin-bottom: 24px; }
+.finder__results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.finder-result-card { --brand: #c8ff00; position: relative; display: flex; flex-direction: column; border-radius: var(--r-lg); background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; animation: fade-up .6s var(--ease-out) both; transition: transform .4s var(--ease-out), border-color .3s; }
+.finder-result-card:nth-child(2) { animation-delay: .08s; } .finder-result-card:nth-child(3) { animation-delay: .16s; }
+.finder-result-card:nth-child(4) { animation-delay: .24s; } .finder-result-card:nth-child(5) { animation-delay: .32s; } .finder-result-card:nth-child(6) { animation-delay: .4s; }
+.finder-result-card:first-child { border-color: rgba(200,255,0,.45); box-shadow: 0 20px 50px -24px var(--accent-glow); }
+.finder-result-card:hover { transform: translateY(-4px); }
+.finder-result-card__image { display: block; aspect-ratio: 16 / 9; position: relative; background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 62%), var(--bg-2); }
+.finder-result-card__image .shoe-art { position: absolute; left: 10%; width: 80%; bottom: 10%; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5)); }
+.finder-result-card__image img { width: 100%; height: 100%; object-fit: cover; }
+.finder-result-card__body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.finder-result-card__match { position: absolute; top: 12px; left: 12px; }
+.finder-result-card__brand { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.finder-result-card__title { font-size: 19px; margin: 0; }
+.finder-result-card__price { font-family: var(--font-display); font-weight: 800; font-size: 22px; }
+.finder-result-card__reasons { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; color: var(--text-2); }
+.finder-result-card__reasons li { position: relative; padding-left: 22px; }
+.finder-result-card__reasons li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.finder-result-card__ctas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
+.finder__results-actions { display: flex; gap: 10px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }

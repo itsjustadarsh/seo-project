@@ -1,0 +1,15 @@
+/*
+Theme Name: SoleQuest
+Theme URI: https://solequest.in
+Description: SoleQuest 2.0 — dark athletic, data-driven theme for athletic footwear discovery and comparison.
+Version: 2.0.0
+Author: SoleQuest Team
+Author URI: https://solequest.in/about/
+Text Domain: solequest
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Requires at least: 6.0
+Requires PHP: 8.0
+*/
+
+/* Theme styles are loaded from assets/css/main.css via wp_enqueue_style in functions.php */
