@@ -1,0 +1,90 @@
+-- SoleQuest — Sample Shoe Seed Data
+-- Run via WP-CLI: wp db query < seed-data.sql
+-- OR use WordPress Admin: Shoes → Add New (recommended)
+--
+-- NOTE: This SQL is for reference. The recommended approach is to add shoes
+-- via WordPress Admin → Shoes → Add New, which properly handles all meta
+-- fields, taxonomies, and featured images.
+--
+-- The data below documents 5 sample shoes with their specifications.
+-- Post IDs will differ on your installation.
+
+-- =====================================================
+-- SAMPLE SHOE DATA (for manual WordPress Admin entry)
+-- =====================================================
+
+-- Shoe 1: Nike Pegasus 41
+-- Brand: Nike
+-- Price: ₹10,999 – ₹12,999
+-- Rating: 8.5/10
+-- Weight: 266g | Heel Drop: 10mm | Stack Height: 28mm
+-- Cushioning: Moderate | Support: Neutral | Width: Standard
+-- Upper: Engineered mesh | Midsole: React foam + Zoom Air | Outsole: Rubber waffle
+-- Surface: Road, Treadmill | Experience: Beginner, Intermediate
+-- Best For: Daily road running, easy miles, half marathon training
+-- Durability: 4/5 | Breathability: High | Comfort: 4/5 | Performance: 4/5 | Value: 4/5
+-- Pros: Versatile daily trainer | Responsive Zoom Air unit | Breathable upper | Good durability
+-- Cons: Not ideal for speed work | Slightly narrow midfoot
+-- Verdict: The Pegasus 41 remains Nike's most reliable daily trainer. Perfect for runners who want one shoe that handles everything from easy runs to tempo workouts.
+-- Affiliate: Amazon.in, Flipkart
+-- Activities: Daily Running, Marathon Running
+
+-- Shoe 2: ASICS Gel-Nimbus 26
+-- Brand: ASICS
+-- Price: ₹12,999 – ₹15,999
+-- Rating: 8.8/10
+-- Weight: 290g | Heel Drop: 8mm | Stack Height: 33mm
+-- Cushioning: Maximum | Support: Neutral | Width: Standard
+-- Upper: Engineered knit | Midsole: FF Blast Plus Eco | Outsole: AHAR Plus rubber
+-- Surface: Road | Experience: Intermediate, Advanced
+-- Best For: Long-distance road running, marathon training, high-mileage weeks
+-- Durability: 5/5 | Breathability: Medium | Comfort: 5/5 | Performance: 4/5 | Value: 4/5
+-- Pros: Plush cushioning for long runs | Excellent durability | Smooth heel-to-toe transition | Great for heavy runners
+-- Cons: On the heavier side | Premium price point
+-- Verdict: ASICS's premium cushioned trainer delivers exceptional comfort for long runs. The FF Blast Plus foam provides a pillowy ride without sacrificing energy return.
+-- Activities: Marathon Running, Daily Running
+
+-- Shoe 3: Puma Velocity Nitro 3
+-- Brand: Puma
+-- Price: ₹5,999 – ₹7,999
+-- Rating: 8.2/10
+-- Weight: 248g | Heel Drop: 10mm | Stack Height: 26mm
+-- Cushioning: Moderate | Support: Neutral | Width: Standard
+-- Upper: Engineered mesh | Midsole: Nitro foam | Outsole: Pumagrip rubber
+-- Surface: Road, Treadmill | Experience: Beginner, Intermediate
+-- Best For: Daily running, tempo runs, budget-friendly versatile trainer
+-- Durability: 3/5 | Breathability: High | Comfort: 4/5 | Performance: 4/5 | Value: 5/5
+-- Pros: Excellent value for money | Lightweight and responsive | Breathable upper | Versatile daily trainer
+-- Cons: Outsole wears faster than competitors | Limited color options in India
+-- Verdict: The Velocity Nitro 3 offers incredible value. At nearly half the price of competing daily trainers, it delivers 90% of the performance. Best budget pick.
+-- Activities: Daily Running, Cross-Training
+
+-- Shoe 4: Reebok Nano X4
+-- Brand: Reebok
+-- Price: ₹7,999 – ₹9,999
+-- Rating: 8.0/10
+-- Weight: 312g | Heel Drop: 7mm | Stack Height: 22mm
+-- Cushioning: Minimal | Support: Stability | Width: Wide
+-- Upper: Flexweave woven | Midsole: Floatride Energy foam | Outsole: Rubber with rope wrap
+-- Surface: Gym Floor | Experience: Intermediate, Advanced
+-- Best For: CrossFit, gym training, weight lifting, HIIT workouts
+-- Durability: 5/5 | Breathability: Medium | Comfort: 3/5 | Performance: 4/5 | Value: 4/5
+-- Pros: Rock-solid stability for lifting | Durable Flexweave upper | Flat sole for deadlifts | Rope climb protection
+-- Cons: Not suitable for running | Stiff feel initially
+-- Verdict: The Nano X4 is the ultimate gym shoe. Purpose-built for CrossFit and weight training with unmatched stability and durability. Not a running shoe.
+-- Activities: Gym Training, Cross-Training
+
+-- Shoe 5: Kalenji Kiprun KD900X
+-- Brand: Kalenji (Decathlon)
+-- Price: ₹3,999 – ₹4,999
+-- Rating: 7.5/10
+-- Weight: 235g | Heel Drop: 8mm | Stack Height: 30mm
+-- Cushioning: Moderate | Support: Neutral | Width: Standard
+-- Upper: Mono-mesh | Midsole: Pebax plate + EVA | Outsole: Continental rubber
+-- Surface: Road, Track | Experience: Beginner, Intermediate
+-- Best For: Budget racing, tempo runs, 5K/10K races, beginner speed work
+-- Durability: 3/5 | Breathability: High | Comfort: 3/5 | Performance: 4/5 | Value: 5/5
+-- Pros: Carbon plate at budget price | Incredibly lightweight | Available at Decathlon stores | Great for races
+-- Cons: Cushioning wears down after 400km | Narrow fit | Not for daily training
+-- Verdict: A carbon-plated racer at Decathlon prices. Unbeatable value for runners entering their first competitive races. Save it for race days.
+-- Activities: Sprint/Track, Daily Running

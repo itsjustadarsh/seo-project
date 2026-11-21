@@ -1,5 +1,6 @@
 # ==============================================
-# Only the frontend (theme/) + README are pushed
+# Ignore AI tooling, docs and secrets.
+# Theme + backend (scripts, database, uploads) are pushed.
 # ==============================================
 
 # ---------- AI / assistant files ----------
@@ -29,12 +30,6 @@ FINAL-STEPS.md
 assets/site-hierarchy.svg
 *.docx
 *.pdf
-
-# ---------- Backend / infra / deployment ----------
-scripts/
-database/
-uploads/
-*.sql
 
 # ---------- Build artifacts ----------
 *.zip
