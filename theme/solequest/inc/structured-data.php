@@ -15,6 +15,14 @@ function solequest_output_structured_data() {
         solequest_print_jsonld(solequest_product_schema());
     } elseif (is_post_type_archive('shoe') || is_tax(array('activity', 'brand', 'shoe_category'))) {
         solequest_print_jsonld(solequest_itemlist_schema());
+    } elseif (is_singular('post')) {
+        solequest_print_jsonld(solequest_blogposting_schema());
+    }
+    // Site-wide schemas: WebSite (SearchAction) + Organization on front page only
+    // (Rank Math may also output these; front-page-only avoids duplication on inner pages).
+    if (is_front_page()) {
+        solequest_print_jsonld(solequest_website_schema());
+        solequest_print_jsonld(solequest_organization_schema());
     }
 }
 add_action('wp_head', 'solequest_output_structured_data', 30);
@@ -109,7 +117,9 @@ function solequest_product_schema() {
 
     $similar = function_exists('solequest_similar_shoes') ? solequest_similar_shoes($post_id, 3) : array();
     foreach ($similar as $sim) {
-        $schema['isSimilarTo'][] = array('@type' => 'Product', 'name' => $sim['shoe']['title'], 'url' => $sim['shoe']['url']);
+        // Reference the similar shoe's own full Product node by @id instead of embedding a bare
+        // Product (no offers/review/rating), which Google's rich-results validator flags as an error.
+        $schema['isSimilarTo'][] = array('@id' => trailingslashit($sim['shoe']['url']) . '#product');
     }
     return $schema;
 }
@@ -177,3 +187,94 @@ add_filter('rank_math/frontend/breadcrumb/items', function ($crumbs) {
     }
     return $crumbs;
 });
+
+/* ───────────────────────────────────────────────────────────
+ * WebSite schema with SearchAction (sitelinks search box).
+ * Tells Google the site supports on-site search, which can
+ * trigger the sitelinks search box in branded SERPs.
+ * ─────────────────────────────────────────────────────────── */
+function solequest_website_schema() {
+    return array(
+        '@context' => 'https://schema.org',
+        '@type'    => 'WebSite',
+        '@id'      => home_url('/') . '#website',
+        'name'     => 'SoleQuest',
+        'url'      => home_url('/'),
+        'potentialAction' => array(
+            '@type'       => 'SearchAction',
+            'target'      => array(
+                '@type'        => 'EntryPoint',
+                'urlTemplate'  => home_url('/?s={search_term_string}'),
+            ),
+            'query-input' => 'required name=search_term_string',
+        ),
+    );
+}
+
+/* ───────────────────────────────────────────────────────────
+ * Organization schema — establishes E-E-A-T signals and
+ * links to social profiles for the Knowledge Panel.
+ * ─────────────────────────────────────────────────────────── */
+function solequest_organization_schema() {
+    $schema = array(
+        '@context'    => 'https://schema.org',
+        '@type'       => 'Organization',
+        '@id'         => home_url('/') . '#organization',
+        'name'        => 'SoleQuest',
+        'url'         => home_url('/'),
+        'description' => 'India\'s data-driven athletic footwear review site — expert reviews, specs, prices in INR, and a smart shoe-finder quiz.',
+    );
+    $logo = get_custom_logo() ? wp_get_attachment_image_url(get_theme_mod('custom_logo'), 'full') : '';
+    if ($logo) {
+        $schema['logo'] = array('@type' => 'ImageObject', 'url' => $logo);
+    }
+    $socials = array();
+    $ig = get_theme_mod('solequest_instagram');
+    $yt = get_theme_mod('solequest_youtube');
+    $tw = get_theme_mod('solequest_twitter');
+    if ($ig) $socials[] = $ig;
+    if ($yt) $socials[] = $yt;
+    if ($tw) $socials[] = $tw;
+    if ($socials) $schema['sameAs'] = $socials;
+    return $schema;
+}
+
+/* ───────────────────────────────────────────────────────────
+ * BlogPosting schema for blog posts.
+ *
+ * GSC data shows blog URLs like /blog/best-running-shoes-india-under-5000/
+ * getting impressions but 0% CTR. Rich article markup can improve SERP
+ * appearance with author info, date, and images.
+ * ─────────────────────────────────────────────────────────── */
+function solequest_blogposting_schema() {
+    $post_id = get_the_ID();
+    $schema = array(
+        '@context'      => 'https://schema.org',
+        '@type'         => 'BlogPosting',
+        'headline'      => get_the_title($post_id),
+        'url'           => get_permalink($post_id),
+        'datePublished' => get_the_date('c', $post_id),
+        'dateModified'  => get_the_modified_date('c', $post_id),
+        'author'        => array(
+            '@type' => 'Organization',
+            'name'  => 'SoleQuest',
+            'url'   => home_url('/'),
+        ),
+        'publisher'     => array(
+            '@type' => 'Organization',
+            'name'  => 'SoleQuest',
+            '@id'   => home_url('/') . '#organization',
+        ),
+        'mainEntityOfPage' => array(
+            '@type' => 'WebPage',
+            '@id'   => get_permalink($post_id),
+        ),
+    );
+    $img = get_the_post_thumbnail_url($post_id, 'shoe-hero');
+    if ($img) $schema['image'] = $img;
+    $excerpt = wp_strip_all_tags(get_the_excerpt($post_id));
+    if ($excerpt) $schema['description'] = $excerpt;
+    $word_count = str_word_count(wp_strip_all_tags(get_post_field('post_content', $post_id)));
+    if ($word_count) $schema['wordCount'] = $word_count;
+    return $schema;
+}

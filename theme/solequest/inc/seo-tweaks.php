@@ -2,6 +2,11 @@
 /**
  * SEO / performance tweaks
  *
+ * Covers locale targeting, head cleanup, Open Graph refinements, and
+ * Rank Math title/description overrides for taxonomy archives so that
+ * high-impression pages (brand, activity, shoe_category) have keyword-rich
+ * titles and descriptions even when no Rank Math per-term meta is set.
+ *
  * @package SoleQuest
  */
 
@@ -33,4 +38,82 @@ add_action('wp_enqueue_scripts', function () {
 /** Shoe pages: richer Open Graph type. */
 add_filter('rank_math/opengraph/type', function ($type) {
     return is_singular('shoe') ? 'product' : $type;
+});
+
+/* ───────────────────────────────────────────────────────────
+ * Taxonomy archive titles (Rank Math filter)
+ *
+ * GSC shows high impressions for queries like "brooks shoes",
+ * "running shoes", "decathlon shoes" etc. — but the default
+ * archive titles are generic. Override them so they include
+ * the keywords searchers actually use + a price/India signal.
+ * ─────────────────────────────────────────────────────────── */
+add_filter('rank_math/frontend/title', function ($title) {
+    if (is_tax('brand')) {
+        $term = get_queried_object();
+        if ($term && !get_term_meta($term->term_id, 'rank_math_title', true)) {
+            return $term->name . ' Shoes India – Price, Reviews & Ratings | SoleQuest';
+        }
+    }
+    if (is_tax('activity')) {
+        $term = get_queried_object();
+        if ($term && !get_term_meta($term->term_id, 'rank_math_title', true)) {
+            $map = array(
+                'running'  => 'Best Running Shoes in India 2026 – Reviews & Prices | SoleQuest',
+                'gym'      => 'Best Gym & Training Shoes in India 2026 – Reviews | SoleQuest',
+                'walking'  => 'Best Walking Shoes in India 2026 – Comfort Tested | SoleQuest',
+                'marathon' => 'Best Marathon Racing Shoes in India 2026 | SoleQuest',
+                'sprint'   => 'Best Sprint Spikes in India 2026 – Track Tested | SoleQuest',
+                'trail'    => 'Best Trail Running Shoes in India 2026 | SoleQuest',
+            );
+            $slug = $term->slug;
+            return isset($map[$slug]) ? $map[$slug] : ucfirst($term->name) . ' Shoes – Reviews & Prices | SoleQuest';
+        }
+    }
+    if (is_tax('shoe_category')) {
+        $term = get_queried_object();
+        if ($term && !get_term_meta($term->term_id, 'rank_math_title', true)) {
+            return $term->name . ' – Expert Reviews & Prices in India | SoleQuest';
+        }
+    }
+    if (is_post_type_archive('shoe')) {
+        return 'All Athletic Shoes – Reviews, Prices & Ratings in India | SoleQuest';
+    }
+    return $title;
+});
+
+/* ───────────────────────────────────────────────────────────
+ * Taxonomy archive meta descriptions
+ *
+ * Auto-generate descriptions for taxonomy archives that
+ * don't have a hand-written Rank Math description, so SERP
+ * snippets are keyword-rich instead of blank/auto-excerpt.
+ * ─────────────────────────────────────────────────────────── */
+add_filter('rank_math/frontend/description', function ($desc) {
+    if ($desc) return $desc; // Rank Math already has one
+
+    if (is_tax('brand')) {
+        $term = get_queried_object();
+        if ($term) {
+            $count = $term->count;
+            return 'Compare ' . $count . ' ' . $term->name . ' shoes with expert reviews, specs, prices in INR, and ratings on SoleQuest. Find the best ' . $term->name . ' shoe for you.';
+        }
+    }
+    if (is_tax('activity')) {
+        $term = get_queried_object();
+        if ($term) {
+            $count = $term->count;
+            return 'Browse ' . $count . ' top-rated ' . strtolower($term->name) . ' shoes available in India. Expert reviews, price comparisons, and our shoe-finder quiz on SoleQuest.';
+        }
+    }
+    if (is_tax('shoe_category')) {
+        $term = get_queried_object();
+        if ($term) {
+            return 'Explore ' . $term->name . ' options with detailed reviews, comfort ratings, and Indian prices on SoleQuest.';
+        }
+    }
+    if (is_post_type_archive('shoe')) {
+        return 'Browse every athletic shoe reviewed by SoleQuest – running, gym, walking, marathon & trail. Specs, prices in INR, ratings, and a smart shoe-finder quiz.';
+    }
+    return $desc;
 });
